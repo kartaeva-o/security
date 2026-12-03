@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFELIFE | Безопасность начинается с тебя</title>
+    <meta name="description" content="Интерактивный ресурс о цифровой и личной безопасности.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+        <div class="bg-blob blob-3"></div>
+        <div class="floating-particles" id="floatingParticles"></div>
+    </div>
+
+    <nav class="navbar-custom" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-brand">
+                <span class="brand-text">SAFE<span class="gold">LIFE</span></span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#cyber" class="nav-link">Цифра</a></li>
+                <li><a href="#physical" class="nav-link">Личная</a></li>
+                <li><a href="#privacy" class="nav-link">Приватность</a></li>
+                <li><a href="#games" class="nav-link">Игры</a></li>
+                <li><a href="#quiz" class="nav-link">Тест</a></li>
+                <li><a href="#assistant" class="nav-link">Помощник</a></li>
+                <li><button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">☰</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div class="hero-badge"><span class="pulse-dot"></span> Три уровня защиты</div>
+                <h1 class="hero-title">Безопасность<br><span class="gold">начинается с тебя</span></h1>
+                <p class="hero-sub">Цифровая безопасность, личная защита и приватность данных. Изучи, потренируйся, будь готов.</p>
+                <div class="hero-actions">
+                    <a href="#games" class="btn btn-primary">▶ Начать тренировку</a>
+                    <a href="#cyber" class="btn btn-secondary">Изучить материал</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="shield-orb">
+                    <svg viewBox="0 0 200 200" class="orb-svg">
+                        <defs><linearGradient id="gShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold-d)"/></linearGradient></defs>
+                        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#gShield)" stroke-width="1.5" opacity="0.5"/>
+                        <circle cx="100" cy="100" r="74" fill="none" stroke="url(#gShield)" stroke-width="1" opacity="0.3" stroke-dasharray="4 6"/>
+                        <path d="M100 40l40 14v34c0 28-18 46-40 58-22-12-40-30-40-58V54l40-14z" fill="url(#gShield)" opacity="0.14"/>
+                        <path d="M100 40l40 14v34c0 28-18 46-40 58-22-12-40-30-40-58V54l40-14z" fill="none" stroke="url(#gShield)" stroke-width="2"/>
+                        <path d="M84 100l12 12 24-26" fill="none" stroke="url(#gShield)" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <div class="orb-ring ring-1"></div>
+                    <div class="orb-ring ring-2"></div>
+                    <div class="orbit-dot dot-a"></div>
+                    <div class="orbit-dot dot-b"></div>
+                    <div class="orbit-dot dot-c"></div>
+                </div>
+            </div>
+        </div>
+        <a href="#cyber" class="scroll-cue" aria-label="Вниз">⌄</a>
+    </header>
+
+    <main>
+        <section class="section cyber" id="cyber">
+            <div class="container">
+                <h2 class="section-title reveal">Словарь <span class="gold">цифровых угроз</span></h2>
+                <p class="section-desc reveal">Нажми на карточку — узнай, как работает угроза и как от неё защититься.</p>
+                <div class="dict-progress reveal">
+                    <div class="progress-info"><span>Изучено:</span><b><span id="dictLearned">0</span> / <span id="dictTotal">12</span></b></div>
+                    <div class="progress-track"><div class="progress-fill" id="dictBar"></div></div>
+                    <button class="btn-reset" id="dictReset" type="button">↻ Сброс</button>
+                </div>
+                <div class="dict-grid" id="dictGrid"></div>
+            </div>
+        </section>
+
+        <section class="section physical" id="physical">
+            <div class="container">
+                <h2 class="section-title reveal">Личная <span class="gold">безопасность</span></h2>
+                <p class="section-desc reveal">Нажми на ситуацию — узнай, как правильно действовать.</p>
+                <div class="accordion-container reveal">
+                    <div class="accordion-item">
+                        <div class="accordion-header"><span class="acc-icon">🚶</span><h3>Безопасность на улице</h3><span class="acc-arrow">▼</span></div>
+                        <div class="accordion-content"><div class="acc-body">
+                            <p class="acc-situation"><b>Ситуация:</b> Ты идёшь домой поздно вечером и замечаешь, что кто-то идёт за тобой.</p>
+                            <div class="acc-rules">
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Иди к освещённому людному месту</span></div>
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Позвони близкому, включи громкую связь</span></div>
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Кричи «Помогите!» или «Пожар!»</span></div>
+                                <div class="acc-rule wrong"><span class="rule-icon">✕</span><span>Не вступай в контакт</span></div>
+                            </div>
+                            <div class="acc-emergency"><b>Экстренные номера:</b> 112, 102</div>
+                        </div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header"><span class="acc-icon">🏠</span><h3>Безопасность дома</h3><span class="acc-arrow">▼</span></div>
+                        <div class="accordion-content"><div class="acc-body">
+                            <p class="acc-situation"><b>Ситуация:</b> В дверь звонит незнакомец в форме «газовой службы».</p>
+                            <div class="acc-rules">
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Не открывай без заявки</span></div>
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Попроси удостоверение через глазок</span></div>
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Позвони в УК и проверь</span></div>
+                                <div class="acc-rule wrong"><span class="rule-icon">✕</span><span>Не впускай тех, кто торопит</span></div>
+                            </div>
+                            <div class="acc-emergency"><b>Запомни:</b> настоящие сотрудники предупреждают заранее</div>
+                        </div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header"><span class="acc-icon">🔥</span><h3>Пожарная безопасность</h3><span class="acc-arrow">▼</span></div>
+                        <div class="accordion-content"><div class="acc-body">
+                            <p class="acc-situation"><b>Ситуация:</b> Чувствуешь запах гари, из-под двери соседа идёт дым.</p>
+                            <div class="acc-rules">
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Спустись по лестнице (не лифт!)</span></div>
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Двигайся пригнувшись, закрой нос тканью</span></div>
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Позвони 101 или 112</span></div>
+                                <div class="acc-rule wrong"><span class="rule-icon">✕</span><span>Не туши сам, не возвращайся за вещами</span></div>
+                            </div>
+                            <div class="acc-emergency"><b>Важно:</b> лифт при пожаре — смертельная ловушка</div>
+                        </div></div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header"><span class="acc-icon">🚌</span><h3>Безопасность в транспорте</h3><span class="acc-arrow">▼</span></div>
+                        <div class="accordion-content"><div class="acc-body">
+                            <p class="acc-situation"><b>Ситуация:</b> Час пик в метро, кто-то слишком близко к сумке.</p>
+                            <div class="acc-rules">
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Держи сумку перед собой</span></div>
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Кошелёк и телефон — во внутренних карманах</span></div>
+                                <div class="acc-rule"><span class="rule-icon">✓</span><span>Стой ближе к водителю</span></div>
+                                <div class="acc-rule wrong"><span class="rule-icon">✕</span><span>Не засыпай и не отвлекайся</span></div>
+                            </div>
+                            <div class="acc-emergency"><b>Совет:</b> заранее продумай маршрут</div>
+                        </div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section privacy" id="privacy">
+            <div class="container">
+                <h2 class="section-title reveal">Кибер-<span class="gold">приватность</span></h2>
+                <p class="section-desc reveal">Твои данные — твоя собственность. Три привычки, закрывающие большинство утечек.</p>
+                <div class="privacy-grid reveal">
+                    <div class="privacy-card">
+                        <img src="images/profile-lock.jpg" alt="Замок на двери — защита профиля в соцсетях" class="privacy-card-img" loading="lazy">
+                        <div class="privacy-icon">🔒</div>
+                        <h3>Закрой профиль</h3>
+                        <p>Оставь видимость только для друзей, убери номер и дату рождения из публичного доступа.</p>
+                    </div>
+                    <div class="privacy-card">
+                        <img src="images/digital-footprint.jpg" alt="Цифровой след в интернете" class="privacy-card-img" loading="lazy">
+                        <div class="privacy-icon">🕵️</div>
+                        <h3>Думай о следе</h3>
+                        <p>Фото билетов, документов и геометки остаются в сети надолго. Проверяй фон и метаданные.</p>
+                    </div>
+                    <div class="privacy-card">
+                        <img src="images/app-permissions.jpg" alt="Настройки разрешений на смартфоне" class="privacy-card-img" loading="lazy">
+                        <div class="privacy-icon">📱</div>
+                        <h3>Режь разрешения</h3>
+                        <p>Приложению не нужны контакты и SMS, если это игра или фонарик. Отклоняй лишнее.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section games" id="games">
+            <div class="container">
+                <h2 class="section-title reveal">Симуляторы <span class="gold">защиты</span></h2>
+                <p class="section-desc reveal">Выбери категорию и проверь навыки в коротких сценариях.</p>
+                <div class="games-tabs reveal">
+                    <button class="games-tab active" data-category="digital">🎯 Цифровая</button>
+                    <button class="games-tab" data-category="physical">🚶 Личная</button>
+                    <button class="games-tab" data-category="privacy">🔒 Приватность</button>
+                </div>
+                <div class="games-grid reveal" id="gamesGrid"></div>
+                <div class="game-panel hidden" id="gamePanel">
+                    <button class="close-panel" id="closePanel" aria-label="Закрыть">✕</button>
+                    <div id="gameContent"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section quiz" id="quiz">
+            <div class="container">
+                <h2 class="section-title reveal">Твой <span class="gold">уровень</span></h2>
+                <p class="section-desc reveal">Восемь вопросов без подвоха. В конце — короткий разбор.</p>
+                <div class="quiz-panel reveal">
+                    <div class="quiz-progress"><div class="quiz-progress-fill" id="qBar"></div></div>
+                    <div id="quizArea">
+                        <h3 id="qText" class="quiz-question"></h3>
+                        <div id="qOptions" class="quiz-options"></div>
+                    </div>
+                    <div id="quizResult" class="quiz-result hidden">
+                        <div class="result-ring">
+                            <svg viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--gold)" stroke-width="8"
+                                        stroke-dasharray="339.292" stroke-dashoffset="339.292"
+                                        stroke-linecap="round" id="qCircle"/>
+                            </svg>
+                            <div class="result-value"><span id="qScore">0</span></div>
+                        </div>
+                        <p id="qMessage" class="quiz-message"></p>
+                        <button class="btn btn-primary" id="quizRestart">Пройти снова</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section assistant" id="assistant">
+            <div class="container">
+                <h2 class="section-title reveal">Виртуальный <span class="gold">помощник</span></h2>
+                <p class="section-desc reveal">Задай вопрос о безопасности — ответ появится здесь же, в браузере.</p>
+                <div class="chat-container reveal">
+                    <div class="chat-header">
+                        <div class="bot-avatar">🛡</div>
+                        <div><b>КИБЕР-БОТ</b><span class="online-status">● онлайн · история не сохраняется</span></div>
+                    </div>
+                    <div class="chat-log" id="chatLog"></div>
+                    <div class="chat-chips" id="chatQuick"></div>
+                    <form class="chat-form" id="chatForm">
+                        <input type="text" id="chatField" placeholder="Задай вопрос о безопасности…" autocomplete="off" maxlength="200">
+                        <button type="submit" aria-label="Отправить">➤</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop"></div>
+    <div class="modal hidden" id="termModal" role="dialog" aria-modal="true">
+        <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+        <div class="modal-icon" id="modalIcon">🛡</div>
+        <h3 class="modal-title" id="modalTitle">Загрузка…</h3>
+        <span class="modal-badge" id="modalBadge">Термин</span>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-example" id="modalExample"></div>
+        <div class="modal-tip" id="modalTip"></div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" id="modalCloseBtn">Закрыть</button>
+            <button class="btn btn-primary" id="modalLearned">✓ Изучено!</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">SAFE<span class="gold">LIFE</span></div>
+            <p class="footer-privacy">Проект не собирает персональные данные. Ввод в чате обрабатывается только в браузере. © 2026 «Точка выбора». <a href="privacy.html">Политика конфиденциальности</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
